@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gcp-adops-poc-hub"
+version = "0.1.0"
+description = "Dual-mode ad telemetry, SQL anomaly detection, and signed alert delivery"
+readme = "README.md"
+requires-python = ">=3.11,<3.16"
+license = "MIT"
+dependencies = [
+    "fastapi>=0.116,<1",
+    "google-cloud-bigquery>=3.38,<4",
+    "httpx>=0.28,<1",
+    "mcp>=1.26,<2",
+    "pydantic>=2.11,<3",
+    "pydantic-settings>=2.10,<3",
+    "sqlglot>=30,<31",
+    "uvicorn>=0.35,<1",
+]
+
+[project.scripts]
+adops-poc = "gcp_adops.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "ruff>=0.12,<1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gcp_adops"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"sql/anomaly_queries.sql" = "gcp_adops/anomaly_queries.sql"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-config --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["gcp_adops"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+precision = 2

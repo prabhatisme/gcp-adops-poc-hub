@@ -1,0 +1,40 @@
+name: CI
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    env:
+      BACKEND: local
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install --group dev .
+      - run: ruff check .
+      - run: pytest --cov=gcp_adops --cov-branch --cov-report=term-missing --cov-fail-under=90
+      - name: Enforce separate line and branch thresholds
+        run: |
+          coverage json -o coverage.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          totals = json.loads(Path("coverage.json").read_text())["totals"]
+          for covered, total in (("covered_lines", "num_statements"),
+                                 ("covered_branches", "num_branches")):
+              ratio = 100 * totals[covered] / totals[total]
+              print(f"{covered}: {ratio:.2f}%")
+              if ratio < 90:
+                  raise SystemExit(f"{covered} is below 90%")
+          PY

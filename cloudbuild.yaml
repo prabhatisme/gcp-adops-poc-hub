@@ -1,0 +1,15 @@
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --tag
+      - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/adops:${_TAG}
+      - .
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/adops:${_TAG}
+substitutions:
+  _REGION: us-central1
+  _REPOSITORY: adops
+  _TAG: dev
+options:
+  logging: CLOUD_LOGGING_ONLY

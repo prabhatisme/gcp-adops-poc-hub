@@ -1,0 +1,9 @@
+*
+!pyproject.toml
+!README.md
+!LICENSE
+!src/
+!src/**
+!sql/
+!sql/anomaly_queries.sql
+**/__pycache__/

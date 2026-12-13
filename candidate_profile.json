@@ -1,0 +1,9 @@
+{
+  "project": "gcp-adops-poc-hub",
+  "metric_scope": "Local synthetic demo with seed 42 and repository feature counts",
+  "resume_bullets": [
+    "Designed a 2-backend ad telemetry pipeline using Cloud Run, Pub/Sub, BigQuery, and Terraform. Verified 56 unique events ingested locally and all 64 submissions deduplicated on replay.",
+    "Built a Python and SQL anomaly workflow that surfaced 4 alerts across 3 rules on a 14-day, 4-campaign simulation, with HMAC-signed CRM and Slack delivery capped at 3 attempts per destination.",
+    "Implemented and exercised 5 read-only FastMCP diagnostics over stdio for campaign health, tracking dropoffs, SQL, alert previews, and BigQuery query cost estimates."
+  ]
+}
