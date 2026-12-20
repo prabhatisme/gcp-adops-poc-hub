@@ -45,6 +45,14 @@ curl -fsS -X POST http://127.0.0.1:8080/sync/run \
   -H 'Content-Type: application/json' -d '{"as_of":"2025-01-14"}'
 ```
 
+## CRM delivery monitor preview
+
+![Delivery monitor with three successful CRM deliveries and one simulated failure after three attempts](docs/images/crm-delivery-monitor.jpg)
+
+*Local drill with synthetic data. The CRM receiver returns HTTP 503 for one campaign.*
+
+The screenshot shows a local dashboard preview. The demo uses a simulated CRM receiver and a separate Slack receiver to trace delivery outcomes by alert ID.
+
 ## Data and alert behavior
 
 - `POST /ingest/pubsub` accepts a wrapped Pub/Sub push message and direct JSON. The decoded or direct payload can be a single event, an array of events, or `{"events":[...]}`. A request can contain up to 250 events and 512 KiB. Pub/Sub receives success after the warehouse commits. A non-2xx response triggers Pub/Sub redelivery under its retry and dead-letter policies. [Pub/Sub push documentation](https://cloud.google.com/pubsub/docs/push)
